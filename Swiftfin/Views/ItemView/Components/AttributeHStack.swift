@@ -43,6 +43,7 @@ extension ItemView {
                         case .ratingCommunity: CommunityRating()
                         case .ratingOfficial: OfficialRating()
                         case .videoQuality: VideoQuality()
+                        case .hdr: HDR()
                         case .audioChannels: AudioChannels()
                         case .subtitles: Subtitles()
                         }
@@ -105,13 +106,19 @@ extension ItemView {
                         title: "HD"
                     )
                 }
+            }
+        }
+
+        @ViewBuilder
+        private func HDR() -> some View {
+            if let mediaStreams = viewModel.selectedMediaSource?.mediaStreams {
                 if mediaStreams.hasDolbyVision {
                     AttributeBadge(
                         style: .fill,
                         title: "DV"
                     )
                 }
-                if mediaStreams.hasHDRVideo {
+                else if mediaStreams.hasHDRVideo {
                     AttributeBadge(
                         style: .fill,
                         title: "HDR"
